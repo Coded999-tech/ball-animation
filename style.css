@@ -1,0 +1,159 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    font-size: 62.5%;
+}
+body{
+    height:100vh;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at top, #13243a 0%, #09101d 70%);
+}
+.wrapper{
+    width: 70rem;
+    height: 50rem;
+    background-image: url(images/second.jpg);
+    background-position: center;
+    background-size: contain; 
+    position: relative;
+    overflow: hidden;
+    background-size: auto 70rem;
+    background-repeat: repeat-y;
+    animation: wrapperanim 10s linear infinite;
+    background-color: rgba(8, 16, 28, 0.85);
+}
+
+
+@keyframes wrapperanim{
+    0%{
+        background-position: center 0;
+    }
+    
+    100%{
+        background-position: center 70rem;
+    }
+}
+.block{
+    width: 18rem;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #4ad0d7, #1f7fa3);
+    position: absolute;
+    box-shadow: 0.3rem 0.3rem 0.8rem rgba(0, 0, 0, 0.25), inset 0.2rem 0.2rem 0.4rem rgba(255,255,255,0.15);
+}
+.block-1{
+    top: 16rem;
+    left: 8rem;
+    transform-origin: bottom right;
+    animation: block1anim 5s infinite linear;
+}
+
+@keyframes block1anim{
+    0%{
+        transform: translateY(-50rem) rotateZ(0);
+        opacity: 0.5;
+    }
+        30%{
+            transform: translateY(0) rotateZ(0);
+        }
+        40%, 45%{
+            transform: translateY(0) rotateZ(-180deg);
+            opacity: 1;
+        }
+        55%,100%{
+            transform: translateY(38rem) rotateZ(-180deg);
+            opacity: 0.5;
+        }
+    
+}
+.block-2{
+    top: 16rem;
+    left: 44rem;
+    transform-origin: bottom left;
+    animation: block2anim 5s -2.5s infinite linear;
+
+}
+
+@keyframes block2anim{
+    0%{
+        transform: translateY(-50rem) rotateZ(0);
+        opacity: 0.5;
+    }
+        30%{
+            transform: translateY(0) rotateZ(0);
+        }
+        40%, 45%{
+            transform: translateY(0) rotateZ(180deg);
+            opacity: 1;
+        }
+        55%,100%{
+            transform: translateY(38rem) rotateZ(180deg);
+            opacity: 0.5;
+        }
+    }
+
+.ball{
+    width: 12rem;
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 35% 35%, #ff8d7f, #e3454d);
+    border-radius: 50%;
+    position: absolute;
+    top: 22rem;
+    left:29rem ;
+    box-shadow: 0.4rem 0.4rem 1rem rgba(0, 0, 0, 0.25);
+    animation: ballanim 2.5s -1.5s infinite linear;
+}
+@keyframes ballanim{
+    0%{
+        transform: translateY(-20rem) scale(0.8,1);
+    }
+    45%{
+        transform: translateY(0) scale(0.9,1);
+    }
+    50%{
+        transform: translateY(2rem) scale(1,0.7);
+    }
+    60%{
+        transform: translateY(-10rem) scale(0.9,1);
+    }
+    100%{
+        transform: translateY(-20rem) scale(0.8,1);
+    }
+}
+
+@media (max-width: 600px) {
+    html {
+        font-size: 55%;
+    }
+    body {
+        min-height: 100vh;
+        padding: 2rem;
+    }
+    .wrapper {
+        width: 95vw;
+        max-width: 40rem;
+        height: 75vh;
+        background-size: auto 60rem;
+        background-position: center;
+        overflow: hidden;
+    }
+    .block {
+        width: 14rem;
+    }
+    .block-1 {
+        top: 12rem;
+        left: -1rem;
+    }
+    .block-2 {
+        top: 12rem;
+        left: 26rem;
+    }
+    .ball {
+        width: 10rem;
+        top: 18rem;
+        left: 15rem;
+    }
+}
